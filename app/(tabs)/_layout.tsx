@@ -1,35 +1,55 @@
-import { Tabs } from 'expo-router';
-import React from 'react';
+import { Tabs } from 'expo-router'
+import { Ionicons } from '@expo/vector-icons'
+import { View, Text } from 'react-native'
+import useTheme from '@/hooks/useTheme'
 
-import { HapticTab } from '@/components/haptic-tab';
-import { IconSymbol } from '@/components/ui/icon-symbol';
-import { Colors } from '@/constants/theme';
-import { useColorScheme } from '@/hooks/use-color-scheme';
-
-export default function TabLayout() {
-  const colorScheme = useColorScheme();
-
+const TabsLayout = () => {
+  const { colors } = useTheme()
   return (
-    <Tabs
-      screenOptions={{
-        tabBarActiveTintColor: Colors[colorScheme ?? 'light'].tint,
-        headerShown: false,
-        tabBarButton: HapticTab,
-      }}>
+    <Tabs screenOptions={{
+      tabBarActiveTintColor: colors.primary,
+      tabBarInactiveTintColor: colors.textMuted,
+      tabBarStyle: {
+        borderTopWidth: 1,
+        backgroundColor: colors.surface,
+        borderTopColor: colors.border,
+        height: 90,
+        paddingBottom: 10,
+        paddingTop: 10,
+
+      },
+      tabBarLabelStyle: {
+        fontSize: 12,
+        fontWeight: "600",
+      },
+      headerShown: false
+    }} >
       <Tabs.Screen
-        name="index"
+        name='index'
         options={{
-          title: 'Home',
-          tabBarIcon: ({ color }) => <IconSymbol size={28} name="house.fill" color={color} />,
+          title: "NNN",
+          tabBarIcon: ({ color, size }) => (
+            <Ionicons name='flash-outline' color={color} size={size} />
+          )
         }}
-      />
+      >
+
+      </Tabs.Screen>
+
       <Tabs.Screen
-        name="explore"
+        name='settings'
         options={{
-          title: 'Explore',
-          tabBarIcon: ({ color }) => <IconSymbol size={28} name="paperplane.fill" color={color} />,
+          title: "settings",
+          tabBarIcon: ({ color, size }) => (
+            <Ionicons name='settings-outline' color={color} size={size} />
+
+          )
         }}
-      />
+      >
+
+      </Tabs.Screen>
     </Tabs>
-  );
+  )
 }
+
+export default TabsLayout
